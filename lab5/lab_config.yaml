@@ -1,0 +1,48 @@
+# Конфигурация отчёта по лабораторной работе № 5 (вариант 29)
+title_page:
+  faculty: "Факультет компьютерных систем и сетей"
+  department: "Кафедра программного обеспечения информационных технологий"
+  subject: "Методы машинного обучения"
+  lab_number: 5
+  lab_topic: "Дерево решений"
+  variant: 29
+  student: "Яскевич Евгений Олегович"
+  group: "351002"
+  teacher_role: "старший преподаватель"
+  teacher: "Лебедевич А.В."
+  city: "Минск"
+  year: 2026
+
+goal: >
+  Самостоятельная реализация алгоритма построения дерева решений по приведённому каркасу:
+  критерия Джини, прироста информации, критериев останова и метрики точности, а также
+  проверка полного совпадения результатов с DecisionTreeClassifier из библиотеки sklearn.
+
+theory_file: "extracted/theory.md"
+task_file: "extracted/task.md"
+
+code_files:
+  - path: "run_lab5.py"
+    language: "Python"
+    caption: "Код решения (отдельный запускаемый скрипт, эквивалентен Jupyter Notebook lab5.ipynb)"
+
+screenshots:
+  - path: "screenshots/06_notebook_execution.png"
+    caption: "Вид выполненного Jupyter Notebook с реализацией каркаса дерева решений"
+  - path: "screenshots/01_gini_curve.png"
+    caption: "Зависимость критерия Джини от доли объектов класса"
+  - path: "screenshots/02_dataset.png"
+    caption: "Сгенерированный датасет make_classification"
+  - path: "screenshots/03_tree_structure.png"
+    caption: "Структура дерева решений на тех же данных (предсказания совпадают на 100 %)"
+  - path: "screenshots/04_accuracy_comparison.png"
+    caption: "Сравнение точности самописного дерева и DecisionTreeClassifier"
+  - path: "screenshots/05_prediction_agreement.png"
+    caption: "Полное совпадение предсказаний самописного дерева и sklearn на тестовой выборке"
+
+conclusions:
+  - "Реализованы все функции каркаса: gini, gain, split, find_best_split, build_tree, classify_object, predict, print_tree и accuracy_metric."
+  - "Реализованы критерии останова: отсутствие прироста информации (gain <= 0), минимальное число объектов в узле, максимальная глубина (max_depth) и минимальный размер листа (min_samples_leaf)."
+  - "Для полного совпадения со sklearn пороги выбираются как середины между уникальными значениями, данные приводятся к float32, а min_samples_leaf проверяется при переборе порогов."
+  - "На четырёх конфигурациях (полное дерево, max_depth=3, min_samples_leaf=5, оба ограничения) предсказания на train и test совпали со sklearn на 100 %, расхождений 0; точность совпала до последнего знака (0,800 / 0,827 / 0,787 / 0,800)."
+  - "Решение выполнено в активированном виртуальном окружении (ядро Python (lab5 venv)) с загрузкой кода в оперативную память; дополнительно подготовлен отдельный запускаемый скрипт run_lab5.py."
