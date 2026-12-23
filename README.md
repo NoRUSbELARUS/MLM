@@ -1,13 +1,13 @@
-# Лабораторные работы (ММО, вариант 29)
+# Lab Works (ML Methods, Variant 29)
 
-| Лаба | Содержание |
+| Lab | Content |
 |---|---|
-| 1 | Python, строки/списки/словари, ООП |
-| 2 | EDA, пропуски, выбросы, OHE, масштабирование |
-| 3 | Градиентный спуск, SGD, L2 |
-| 4 | Классификация: логистика, SVM, CART |
-| 5 | Самописное дерево решений |
-| 6 | Градиентный бустинг, GridSearchCV |
-| 7 | Кластеризация: KMeans, Ward, DBSCAN |
-| 8 | CNN на CIFAR-10, AdamW/AMSGrad |
-| 9 | GAN: DCGAN и LSGAN на MNIST |
+| 1 | Python basics, strings/lists/dicts, OOP |
+| 2 | EDA, missing values, outliers, encoding, scaling |
+| 3 | Gradient descent, SGD, L2 regularization |
+| 4 | Binary classification: LR, SVM, CART |
+| 5 | Hand-written decision tree |
+| 6 | Gradient boosting, GridSearchCV |
+| 7 | Clustering: KMeans, Ward, DBSCAN |
+| 8 | CNN on CIFAR-10, AdamW/AMSGrad |
+| 9 | GAN: DCGAN and LSGAN on MNIST |
