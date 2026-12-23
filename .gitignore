@@ -1,5 +1,7 @@
 __pycache__/
 *.pyc
+.venv/
+.agents/
 tasks/
 Visibility/
 roadmap.md
