@@ -1,0 +1,52 @@
+# Конфигурация отчёта по лабораторной работе № 6 (вариант 29)
+title_page:
+  faculty: "Факультет компьютерных систем и сетей"
+  department: "Кафедра программного обеспечения информационных технологий"
+  subject: "Методы машинного обучения"
+  lab_number: 6
+  lab_topic: "Ансамбли: градиентный бустинг"
+  variant: 29
+  student: "Яскевич Евгений Олегович"
+  group: "351002"
+  teacher_role: "старший преподаватель"
+  teacher: "Лебедевич А.В."
+  city: "Минск"
+  year: 2026
+
+goal: >
+  Изучение градиентного бустинга на примере бинарной классификации успеваемости:
+  подготовка и предобработка данных, обучение базовой модели с исходными параметрами,
+  оценка качества и визуализация, настройка гиперпараметров с помощью GridSearchCV,
+  исследование влияния learning_rate и n_estimators, интерпретация важности признаков.
+
+theory_file: "extracted/theory.md"
+task_file: "extracted/task.md"
+
+code_files:
+  - path: "run_lab6.py"
+    language: "Python"
+    caption: "Код решения (отдельный запускаемый скрипт, эквивалентен Jupyter Notebook lab6.ipynb)"
+
+screenshots:
+  - path: "screenshots/07_notebook_execution.png"
+    caption: "Вид выполненного Jupyter Notebook с подготовкой данных"
+  - path: "screenshots/01_missing_and_target.png"
+    caption: "Пропуски до очистки и распределение бинарного целевого признака"
+  - path: "screenshots/02_baseline_confusion_roc.png"
+    caption: "Матрица ошибок и ROC-кривая базовой модели градиентного бустинга"
+  - path: "screenshots/03_gridsearch_heatmap.png"
+    caption: "Средний ROC-AUC кросс-валидации: глубина × число деревьев"
+  - path: "screenshots/04_metrics_before_after.png"
+    caption: "Сравнение метрик базовой и настроенной моделей"
+  - path: "screenshots/05_lr_n_estimators.png"
+    caption: "Влияние learning_rate и числа деревьев на ROC-AUC"
+  - path: "screenshots/06_feature_importance.png"
+    caption: "Важность признаков в настроенной модели (топ-15)"
+
+conclusions:
+  - "Использован датасет StudentPerformanceFactors из лабораторной № 2; пропуски заполнены модой, категориальные признаки закодированы OHE (27 признаков), числовые стандартизованы, целевой признак сформирован как Exam_Score >= 70."
+  - "Базовая модель GradientBoostingClassifier с исходными параметрами показала accuracy 0,921, F1 0,828, ROC-AUC 0,965; построены матрица ошибок и ROC-кривая."
+  - "GridSearchCV (5-fold, ROC-AUC) выбрал параметры n_estimators=200, learning_rate=0,1, max_depth=3, min_samples_leaf=5; после настройки accuracy вырос до 0,930, F1 до 0,851, ROC-AUC до 0,973."
+  - "Исследование learning_rate и n_estimators показало: малое η (0,01) требует большого числа деревьев, η=0,3 быстро выходит на плато (~0,978), η=0,1 даёт лучший баланс."
+  - "Наибольший вклад в предсказание вносят Attendance (0,452), Hours_Studied (0,311) и Previous_Scores (0,061)."
+  - "Решение выполнено в активированном виртуальном окружении (ядро Python (lab6 venv)) с загрузкой кода в оперативную память; дополнительно подготовлен отдельный запускаемый скрипт run_lab6.py."
