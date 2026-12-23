@@ -1,0 +1,133 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage{bsuir_stp}
+
+% Настройки титульного листа
+\stpFaculty{Факультет компьютерных систем и сетей}
+\stpDepartment{Кафедра программного обеспечения информационных технологий}
+\stpSubject{Методы машинного обучения}
+\stpLabNumber{9}
+\stpLabTopic{Генеративно-состязательные сети (GAN)}
+\stpVariant{29}
+\stpStudent{Яскевич Евгений Олегович}
+\stpGroup{351002}
+\stpTeacherRole{старший преподаватель}
+\stpTeacher{Лебедевич А.В.}
+\stpCity{Минск}
+\stpYear{2026}
+
+\begin{document}
+
+% 1. Титульный лист (с обязательным номером варианта)
+\makestptitlepage
+
+% 2. Цель выполнения лабораторной работы
+\clearpage
+\section{Цель работы}
+Изучение генеративно-состязательных сетей на примере DCGAN для генерации изображений MNIST: подготовка данных с tf.data.Dataset, реализация цикла обучения с GradientTape, оценка качества (FID, распределение яркости, визуализация) и сравнение с LSGAN.
+
+% 3. Теория по лабораторной работе (не более 4 страниц)
+\clearpage
+\section{Краткие теоретические сведения}
+Генеративно-состязательная сеть (GAN) состоит из двух моделей, обучаемых одновременно в состязательной игре: \textbf{генератор} $G(z)$ отображает вектор случайного шума $z \sim p(z)$ (обычно нормальное распределение размерности 100) в синтетический объект, а \textbf{дискриминатор} $D(x)$ оценивает, насколько объект $x$ похож на реальный (выдаёт логит / вероятность). Цель генератора — обмануть дискриминатор, цель дискриминатора — правильно различать реальные и сгенерированные объекты. Минимаксная задача:
+$$\min_G \max_D \; \mathbb{E}_{x\sim p_{data}}[\log D(x)] + \mathbb{E}_{z\sim p_z}[\log(1 - D(G(z)))].$$
+\textbf{DCGAN} — базовая свёрточная архитектура: в генераторе используются \texttt{Conv2DTranspose} с \texttt{strides=2} для увеличения разрешения, \texttt{BatchNormalization} и ReLU, на выходе \texttt{tanh} (при нормализации данных в \texttt{[-1,1]}); в дискриминаторе — \texttt{Conv2D} с \texttt{strides=2} для понижения разрешения без \texttt{MaxPooling}, \texttt{LeakyReLU(0.2)} и \texttt{Dropout}, на выходе \texttt{Dense(1)} без активации (логиты). Обновление параметров выполняется попеременно с помощью двух отдельных \texttt{GradientTape}: при обновлении генератора веса дискриминатора не меняются.
+Стандартная функция потерь — бинарная кросс-энтропия \texttt{BinaryCrossentropy(from_logits=True)} с метками 1 для реальных и 0 для поддельных изображений; оптимизатор \texttt{Adam} с \texttt{lr=2·10⁻⁴}, \texttt{β₁=0,5}, \texttt{β₂=0,999} стабилизирует обучение. Альтернатива — \textbf{LSGAN} (Least Squares GAN): минимизация среднеквадратичной ошибки \texttt{MeanSquaredError} на выходах D, что даёт более плавные градиенты и уменьшает насыщение дискриминатора. Другие варианты — WGAN/WGAN-GP (расстояние Вассерштейна с клиппингом весов или градиентным штрафом), Hinge loss.
+Для количественной оценки качества генерации применяют \textbf{Inception Score (IS)} и \textbf{Fréchet Inception Distance (FID)}. FID сравнивает многомерные гауссианы признаков реальных и сгенерированных изображений, извлечённых предобученной моделью InceptionV3:
+$$FID = \|\mu_r - \mu_g\|^2 + \mathrm{tr}\bigl(\Sigma_r + \Sigma_g - 2\sqrt{\Sigma_r \Sigma_g}\bigr);$$
+меньшее значение FID соответствует более близкому распределению (сгенерированные изображения реалистичнее и разнообразнее). Дополнительно сравнивают сетки изображений и гистограммы попиксельного среднего/яркости. Основные проблемы обучения GAN — нестабильность, коллапс режимов (mode collapse) и вычислительная стоимость; для смягчения используют BatchNorm, Dropout, подбор скорости обучения и соотношения шагов G:D.
+
+% 4. Формулировка индивидуального задания
+\clearpage
+\section{Формулировка индивидуального задания}
+Согласно варианту №\,29 сформулировано следующее задание:
+Задание. GAN (вариант 29)
+\begin{enumerate}
+  \item Загрузка и предобработка данных: выбрать набор данных для генерации (MNIST, CIFAR-10 или свой набор изображений), привести изображения к удобному размеру (32×32 или 64×64, \texttt{tf.image.resize} / \texttt{Resizing}), нормализовать пиксели к \texttt{[-1, 1]} или \texttt{[0, 1]}, сформировать \texttt{tf.data.Dataset} с \texttt{.shuffle(...)}, \texttt{.batch(...)}, \texttt{.prefetch(tf.data.AUTOTUNE)}.
+  \item Определение архитектуры GAN: создать генератор G (Dense/Conv2DTranspose, BatchNormalization, ReLU/LeakyReLU, выход tanh или sigmoid) и дискриминатор D (Conv2D, LeakyReLU, Dropout, выход Dense(1)), использовать базовую архитектуру DCGAN (strides=2 вместо MaxPooling).
+  \item Обучение модели: цикл с поочередным обновлением D и G через отдельные \texttt{GradientTape},функция потерь \texttt{BinaryCrossentropy}, оптимизаторы \texttt{Adam(lr=0.0002, beta_1=0.5, beta_2=0.999)}, отслеживание \texttt{loss_D} и \texttt{loss_G}.
+  \item Оценка и визуализация: генерация изображений из фиксированного шума после каждой эпохи, расчёт метрик качества (IS и/или FID), сравнение распределений реальных и сгенерированных изображений (сетка и гистограммы яркости).
+  \item Эксперименты и улучшения: изменить архитектуру / функцию потерь (LSGAN, WGAN, Hinge) или гиперпараметры, повторное обучение и сравнение.
+\end{enumerate}
+Использован MNIST (32×32, \texttt{[-1,1]}), базовая модель — DCGAN (BCE), улучшение — LSGAN (MSE). Решение выполнено в Jupyter Notebook в активированном виртуальном окружении с загрузкой кода в оперативную память; дополнительно подготовлен отдельный запускаемый скрипт.
+
+% 5. Весь код решения индивидуального задания
+\clearpage
+\section{Код решения индивидуального задания}
+Ниже приведен полный текст программы решения поставленной задачи.
+
+\lstinputlisting[language=Python, caption={Код решения (отдельный запускаемый скрипт, эквивалентен Jupyter Notebook lab9.ipynb)}]{code/run_lab9.py}
+
+% 6. Скриншоты выполнения индивидуального задания
+\clearpage
+\section{Результаты выполнения индивидуального задания}
+Корректность функционирования разработанного программного обеспечения подтверждается результатами контрольных испытаний.
+
+На рисунке~1 представлен результат выполнения программы.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/07_notebook_execution.png}
+  \caption{Вид выполненного Jupyter Notebook с подготовкой данных MNIST}
+  \label{fig:screen1}
+\end{figure}
+
+На рисунке~2 представлен результат выполнения программы.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/01_mnist_real.png}
+  \caption{Реальные изображения MNIST после resize и нормализации}
+  \label{fig:screen2}
+\end{figure}
+
+На рисунке~3 представлен результат выполнения программы.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/02_dcgan_losses.png}
+  \caption{Динамика потерь дискриминатора и генератора DCGAN}
+  \label{fig:screen3}
+\end{figure}
+
+На рисунке~4 представлен результат выполнения программы.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/03_dcgan_progression.png}
+  \caption{Прогресс генерации изображений по эпохам}
+  \label{fig:screen4}
+\end{figure}
+
+На рисунке~5 представлен результат выполнения программы.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/04_real_vs_generated.png}
+  \caption{Сравнение реальных и сгенерированных изображений}
+  \label{fig:screen5}
+\end{figure}
+
+На рисунке~6 представлен результат выполнения программы.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/05_pixel_distributions.png}
+  \caption{Распределение средней яркости реальных и сгенерированных изображений}
+  \label{fig:screen6}
+\end{figure}
+
+На рисунке~7 представлен результат выполнения программы.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/06_lsgan_comparison.png}
+  \caption{Сравнение FID DCGAN и LSGAN и примеры генерации LSGAN}
+  \label{fig:screen7}
+\end{figure}
+
+% 7. Выводы по лабораторной работе
+\clearpage
+\section{Выводы}
+\begin{enumerate}
+  \item Загружен MNIST (60 000 обучающих изображений), выполнен resize 28×28 → 32×32, нормализация к [-1,1] и создание tf.data.Dataset с shuffle/batch/prefetch.
+  \item Реализован DCGAN (генератор с Conv2DTranspose и BatchNormalization, дискриминатор со strides=2, LeakyReLU и Dropout) с раздельным обновлением через GradientTape, Adam(0.0002, β1=0.5) и BinaryCrossentropy(from_logits=True).
+  \item В ходе 12 эпох отслежены потери D и G (loss_D 1,189, loss_G 0,953), построена динамика генерации из фиксированного шума; сгенерированные цифры визуально близки к реальным.
+  \item Рассчитан FID на признаках InceptionV3: 6,36 для DCGAN; сравнены сетки реальных и сгенерированных изображений и гистограммы средней яркости.
+  \item Проведён эксперимент с LSGAN (MeanSquaredError, 8 эпох): FID = 6,34, что несколько лучше при меньшем числе эпох за счёт более плавных градиентов.
+  \item Решение выполнено в активированном виртуальном окружении (ядро Python (lab9 venv)) с загрузкой кода в оперативную память; дополнительно подготовлен отдельный запускаемый скрипт run_lab9.py.
+\end{enumerate}
+
+\end{document}

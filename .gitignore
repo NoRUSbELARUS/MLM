@@ -5,3 +5,11 @@ __pycache__/
 tasks/
 Visibility/
 roadmap.md
+
+# Тяжёлые датасеты, веса моделей и локальные архивы (скачиваются/создаются локально)
+*.tar.gz
+*.h5
+*.npz
+*.rar
+lab8/data/cifar-10-batches-py/
+lab9/data/keras/datasets/

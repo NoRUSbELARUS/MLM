@@ -1,0 +1,55 @@
+# Конфигурация отчёта по лабораторной работе № 8 (вариант 29)
+title_page:
+  faculty: "Факультет компьютерных систем и сетей"
+  department: "Кафедра программного обеспечения информационных технологий"
+  subject: "Методы машинного обучения"
+  lab_number: 8
+  lab_topic: "Свёрточные нейронные сети и оптимизаторы"
+  variant: 29
+  student: "Яскевич Евгений Олегович"
+  group: "351002"
+  teacher_role: "старший преподаватель"
+  teacher: "Лебедевич А.В."
+  city: "Минск"
+  year: 2026
+
+goal: >
+  Изучение сверточных нейронных сетей на примере классификации CIFAR-10 (нормализация,
+  one-hot, архитектура CNN, обучение 12 эпох, оценка, визуализация фильтров, улучшение
+  модели), а также реализация и сравнение оптимизаторов AdamW и AMSGrad с Adam на 50 итерациях.
+
+theory_file: "extracted/theory.md"
+task_file: "extracted/task.md"
+
+code_files:
+  - path: "run_lab8.py"
+    language: "Python"
+    caption: "Код решения (отдельный запускаемый скрипт, эквивалентен Jupyter Notebook lab8.ipynb)"
+
+screenshots:
+  - path: "screenshots/09_notebook_execution.png"
+    caption: "Вид выполненного Jupyter Notebook с загрузкой CIFAR-10"
+  - path: "screenshots/01_cifar_samples.png"
+    caption: "Примеры изображений из CIFAR-10 по одному на класс"
+  - path: "screenshots/02_baseline_history.png"
+    caption: "Кривые точности и потерь базовой CNN при обучении"
+  - path: "screenshots/03_baseline_confusion.png"
+    caption: "Матрица путаницы базовой CNN"
+  - path: "screenshots/04_prediction_examples.png"
+    caption: "Примеры верных и неверных предсказаний базовой CNN"
+  - path: "screenshots/05_first_conv_filters.png"
+    caption: "Обученные фильтры первого сверточного слоя"
+  - path: "screenshots/06_improved_comparison.png"
+    caption: "Обучение улучшенной CNN и сравнение точности на тесте"
+  - path: "screenshots/07_optimizers_comparison.png"
+    caption: "Траектории весов, потери и расстояние до оптимума для Adam, AdamW и AMSGrad"
+  - path: "screenshots/08_optimizer_weights.png"
+    caption: "Изменение компонент весов за 50 итераций для трёх оптимизаторов"
+
+conclusions:
+  - "Загружен CIFAR-10 (50 000 train, 5 000 val, 10 000 test), пиксели нормализованы к [0,1], метки закодированы one-hot."
+  - "Обучена базовая CNN (2 Conv2D + MaxPooling + Dense + Dropout) с categorical_crossentropy и Adam в течение 12 эпох: test accuracy 0,6923, loss 0,9038; построены матрица путаницы и примеры предсказаний."
+  - "Визуализированы 32 фильтра первого сверточного слоя (3×3×3), выучившие локальные признаки изображений."
+  - "Улучшенная модель (4 Conv2D + BatchNormalization + Dropout 0,5) за 12 эпох повысила точность на тесте до 0,7520 (прирост +0,0597) и снизила потери до 0,6944."
+  - "Реализованы AdamW и AMSGrad и сравнены с Adam на 50 итерациях квадратичной задачи: через 50 итераций ||w − w*|| равно 0,280 / 0,249 / 0,868; AdamW даёт декоплированное затухание весов, AMSGrad — более консервативную плавную сходимость."
+  - "Решение выполнено в активированном виртуальном окружении (ядро Python (lab8 venv)) с загрузкой кода в оперативную память; дополнительно подготовлен отдельный запускаемый скрипт run_lab8.py."

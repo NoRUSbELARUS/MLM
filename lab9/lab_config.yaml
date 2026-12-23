@@ -1,0 +1,51 @@
+# Конфигурация отчёта по лабораторной работе № 9 (вариант 29)
+title_page:
+  faculty: "Факультет компьютерных систем и сетей"
+  department: "Кафедра программного обеспечения информационных технологий"
+  subject: "Методы машинного обучения"
+  lab_number: 9
+  lab_topic: "Генеративно-состязательные сети (GAN)"
+  variant: 29
+  student: "Яскевич Евгений Олегович"
+  group: "351002"
+  teacher_role: "старший преподаватель"
+  teacher: "Лебедевич А.В."
+  city: "Минск"
+  year: 2026
+
+goal: >
+  Изучение генеративно-состязательных сетей на примере DCGAN для генерации изображений MNIST:
+  подготовка данных с tf.data.Dataset, реализация цикла обучения с GradientTape, оценка качества
+  (FID, распределение яркости, визуализация) и сравнение с LSGAN.
+
+theory_file: "extracted/theory.md"
+task_file: "extracted/task.md"
+
+code_files:
+  - path: "run_lab9.py"
+    language: "Python"
+    caption: "Код решения (отдельный запускаемый скрипт, эквивалентен Jupyter Notebook lab9.ipynb)"
+
+screenshots:
+  - path: "screenshots/07_notebook_execution.png"
+    caption: "Вид выполненного Jupyter Notebook с подготовкой данных MNIST"
+  - path: "screenshots/01_mnist_real.png"
+    caption: "Реальные изображения MNIST после resize и нормализации"
+  - path: "screenshots/02_dcgan_losses.png"
+    caption: "Динамика потерь дискриминатора и генератора DCGAN"
+  - path: "screenshots/03_dcgan_progression.png"
+    caption: "Прогресс генерации изображений по эпохам"
+  - path: "screenshots/04_real_vs_generated.png"
+    caption: "Сравнение реальных и сгенерированных изображений"
+  - path: "screenshots/05_pixel_distributions.png"
+    caption: "Распределение средней яркости реальных и сгенерированных изображений"
+  - path: "screenshots/06_lsgan_comparison.png"
+    caption: "Сравнение FID DCGAN и LSGAN и примеры генерации LSGAN"
+
+conclusions:
+  - "Загружен MNIST (60 000 обучающих изображений), выполнен resize 28×28 → 32×32, нормализация к [-1,1] и создание tf.data.Dataset с shuffle/batch/prefetch."
+  - "Реализован DCGAN (генератор с Conv2DTranspose и BatchNormalization, дискриминатор со strides=2, LeakyReLU и Dropout) с раздельным обновлением через GradientTape, Adam(0.0002, β1=0.5) и BinaryCrossentropy(from_logits=True)."
+  - "В ходе 12 эпох отслежены потери D и G (loss_D 1,189, loss_G 0,953), построена динамика генерации из фиксированного шума; сгенерированные цифры визуально близки к реальным."
+  - "Рассчитан FID на признаках InceptionV3: 6,36 для DCGAN; сравнены сетки реальных и сгенерированных изображений и гистограммы средней яркости."
+  - "Проведён эксперимент с LSGAN (MeanSquaredError, 8 эпох): FID = 6,34, что несколько лучше при меньшем числе эпох за счёт более плавных градиентов."
+  - "Решение выполнено в активированном виртуальном окружении (ядро Python (lab9 venv)) с загрузкой кода в оперативную память; дополнительно подготовлен отдельный запускаемый скрипт run_lab9.py."
